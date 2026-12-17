@@ -55,7 +55,7 @@ const JUMP_MIN = 0.5; // price up at least +50% over LOOKBACK ...
 const JUMP_MAX = 1.6; // ... but not already vertical (late = exit liquidity)
 const NEAR_HIGH = 0.95; // current price >= 95% of the window high
 const MIN_DISTINCT_BUYERS = 5; // breadth, not one wallet painting the tape
-const MIN_BUY_SHARE = 0.65; // buy SOL >= 65% of window SOL volume
+const MIN_BUY_SHARE = 0.55; // buy SOL >= 55% of window SOL volume
 const RECENT_MIN_UP = -0.05; // not already rolling over in the last RECENT slots
 const BASE_STAKE_SOL = 0.5; // target size; the 1%-of-reserve cap binds first
 const STRONG_JUMP = 0.9; // jumps past this get a size bump (still capped)
@@ -66,8 +66,8 @@ const CAP_HEADROOM_DEN = 100n;
 const BUY_SLIPPAGE_BPS = 800;
 
 // ---- exits --------------------------------------------------------------
-const TAKE_PROFIT = 0.25; // liquidation value vs cost
-const TRAIL_ARM = 0.35; // once peak gain reaches this, trail instead of TP
+const TAKE_PROFIT = 0.3; // liquidation value vs cost
+const TRAIL_ARM = 0.45; // once peak gain reaches this, trail instead of TP
 const TRAIL_GIVEBACK = 0.12; // exit if gain falls this far below its peak
 const STOP_LOSS = -0.2;
 const MAX_HOLD_SLOTS = 250; // hard time stop

@@ -12,12 +12,12 @@ curve fees. So the bot only buys one narrow pattern: a curve it has watched
 for at least 200 slots that already holds at least 20 SOL of real reserve,
 whose price jumps +50% to +160% within 75 slots while staying near that
 window's high, with at least 5 distinct buyers, buy-side SOL volume at least
-65% of window volume, and no rollover in the last 25 slots. Size is 0.5 SOL
+55% of window volume, and no rollover in the last 25 slots. Size is 0.5 SOL
 (0.65 SOL on stronger jumps), always under 85% of the 1%-of-real-reserve
 per-reply cap.
 
-Exits: take profit at +25% liquidation value over cost; once a position's
-peak gain reaches +35%, trail instead and exit on a 12-point giveback; cut
+Exits: take profit at +30% liquidation value over cost; once a position's
+peak gain reaches +45%, trail instead and exit on a 12-point giveback; cut
 at -20%; hard time stop after 250 slots. A mint just exited is cooled down
 for 1500 slots before any signal re-entry.
 
