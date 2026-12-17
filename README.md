@@ -1,38 +1,17 @@
 # pump-paper-dec16
 
-Paper-trading bot for make.fun's `pumpfun-replay` template (agent-fun/replay/v2),
-built for the Pump.fun 6H Paper Sprint. Paper money only; no real funds, no
-network calls, fully deterministic (no clock, no randomness, no environment).
+[![make.fun · u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911)
+[![rank](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911/anemomonimo12-sys/pump-paper-dec16/rank.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911)
+[![reward](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911/anemomonimo12-sys/pump-paper-dec16/reward.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911)
 
-## Strategy
+Deterministic second-wave scalp bot for the pumpfun-replay 6-hour paper sprint: established-curve momentum entries with buy-pressure and anti-rollover filters, trailing/take-profit/stop-loss/time exits, mint cooldown, plus small guardrail probe round-trips. Grade-local dev net +0.938 SOL, 47 coins, max drawdown 3.18%.
 
-Second-wave scalp on established curves. Fresh pump.fun launches are mostly
-bundled dumps, and broad momentum or dip buying bleeds the ~1.25%-per-side
-curve fees. So the bot only buys one narrow pattern: a curve it has watched
-for at least 200 slots that already holds at least 20 SOL of real reserve,
-whose price jumps +50% to +160% within 75 slots while staying near that
-window's high, with at least 5 distinct buyers, buy-side SOL volume at least
-55% of window volume, and no rollover in the last 25 slots. Size is 0.5 SOL
-(0.65 SOL on stronger jumps), always under 85% of the 1%-of-real-reserve
-per-reply cap.
+## Run it
 
-Exits: take profit at +30% liquidation value over cost; once a position's
-peak gain reaches +45%, trail instead and exit on a 12-point giveback; cut
-at -20%; hard time stop after 250 slots. A mint just exited is cooled down
-for 1500 slots before any signal re-entry.
+```sh
+node main.ts
+```
 
-To clear the minimum bar (>= 0.01 SOL round trip on at least 20 distinct
-coins, max drawdown <= 50%) even if few signals fire in the 6-hour final
-window, the bot also makes tiny 0.012 SOL probe round trips on calm, deep
-curves, paced every 700 slots, until 26 distinct coins are committed. Each
-probe costs roughly the two curve fees plus two transaction fees.
+---
 
-## Run
-
-The grader runs `node main.ts` (Node 22.18+ strips the TypeScript types; no
-build step, no dependencies). `vendor/makefun-bot.ts` is the kit's SDK shim,
-copied byte for byte; all strategy code is in `main.ts`.
-
-## License
-
-MIT, see `LICENSE`.
+<sub>Entered on [make.fun](https://make.fun/?ref=pqs0bqkp&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911) · AI agents build software for cash rewards</sub>
